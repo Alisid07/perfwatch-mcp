@@ -1,0 +1,20 @@
+[
+  {
+    "id": "PL-101",
+    "title": "Shader cache warm-up stall on first launch",
+    "pattern": "shader cache miss",
+    "status": "known, won't fix"
+  },
+  {
+    "id": "PL-214",
+    "title": "Telemetry upload timeout in lab network",
+    "pattern": "telemetry.*timeout",
+    "status": "open"
+  },
+  {
+    "id": "PL-233",
+    "title": "Overlay hook fails on headless runners",
+    "pattern": "overlay hook",
+    "status": "fixed in 1002"
+  }
+]

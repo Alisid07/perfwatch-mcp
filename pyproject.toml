@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "perfwatch-mcp"
+version = "0.1.0"
+description = "MCP server that helps an AI assistant triage benchmark results and test logs: regressions, anomalies, trends and known issues"
+authors = [{ name = "Ali Sarmad", email = "ali10sarmad@gmail.com" }]
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+dependencies = ["mcp>=2.0"]
+keywords = ["mcp", "benchmark", "performance", "regression-detection", "llm", "agents"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0", "ruff>=0.4"]
+
+[project.scripts]
+perfwatch-mcp = "perfwatch.server:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]
+ignore = ["E501"]  # long strings; layout is handled by `ruff format`
